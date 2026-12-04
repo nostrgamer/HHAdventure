@@ -7,6 +7,12 @@ title: Home
 
 Stories and photos from our family’s van build and travels.
 
+<div class="hero">
+  <img src="/images/IMG_3999sm.jpg" alt="Our Ford Transit van at the start of the build" loading="eager">
+</div>
+
+<p class="start-callout">New here? <a href="/start/">Start from the beginning of the build →</a></p>
+
 ## Recent posts
 
 <ul class="post-list">

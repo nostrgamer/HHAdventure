@@ -9,7 +9,14 @@ module.exports = function (eleventyConfig) {
       return content.replace(/<img([^>]*alt="[^"]*"[^>]*)>/g, (imgTag) => {
         const altMatch = imgTag.match(/alt="([^"]*)"/);
         const alt = altMatch ? altMatch[1] : "";
-        return "<figure>" + imgTag + "<figcaption>" + alt + "</figcaption></figure>";
+        let updatedImg = imgTag;
+        if (!/\bloading=/.test(updatedImg)) {
+          updatedImg = updatedImg.replace("<img", '<img loading="lazy"');
+        }
+        if (!/\bdecoding=/.test(updatedImg)) {
+          updatedImg = updatedImg.replace("<img", '<img decoding="async"');
+        }
+        return "<figure>" + updatedImg + "<figcaption>" + alt + "</figcaption></figure>";
       });
     }
     return content;
